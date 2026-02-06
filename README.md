@@ -1,27 +1,101 @@
-# Serverapp
+# Server Management Application
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.2.12.
+Full-stack server management application with Angular frontend and Spring Boot backend.
 
-## Development server
+## 🚀 Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+- Server inventory management
+- Real-time server status monitoring
+- Add, edit, and remove servers
+- Track server specifications and status
+- RESTful API for all operations
 
-## Code scaffolding
+## 🛠️ Tech Stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+### Frontend
+- **Framework:** Angular 12+
+- **Language:** TypeScript
+- **UI:** Responsive design
 
-## Build
+### Backend
+- **Framework:** Spring Boot
+- **Language:** Java
+- **Build Tool:** Maven
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## 📦 Installation
 
-## Running unit tests
+```bash
+# Clone the repository
+git clone https://github.com/gmuller-dev/serverapp.git
+cd serverapp
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Backend Setup
 
-## Running end-to-end tests
+```bash
+cd backend
+./mvnw clean install
+./mvnw spring-boot:run
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+The API will be available at `http://localhost:8080`
 
-## Further help
+### Frontend Setup
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+cd frontend
+npm install
+ng serve
+```
+
+The application will be available at `http://localhost:4200`
+
+## 📁 Project Structure
+
+```
+.
+├── backend/              # Spring Boot API
+│   ├── src/
+│   │   └── main/java/fr/mullerguillaume/server/
+│   │       ├── controller/
+│   │       ├── service/
+│   │       ├── model/
+│   │       └── repo/
+│   └── pom.xml
+└── frontend/             # Angular application
+    ├── src/
+    │   └── app/
+    └── package.json
+```
+
+## 📡 API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/servers` | GET | List all servers |
+| `/api/servers` | POST | Create new server |
+| `/api/servers/{id}` | GET | Get server by ID |
+| `/api/servers/{id}` | PUT | Update server |
+| `/api/servers/{id}` | DELETE | Delete server |
+
+## 🎯 Server Model
+
+```json
+{
+  "id": 1,
+  "ipAddress": "192.168.1.1",
+  "name": "Production Server",
+  "memory": "32GB",
+  "type": "Linux",
+  "status": "SERVER_UP"
+}
+```
+
+## 📝 Notes
+
+This repository is a merged monorepo containing:
+- Original `serverapp` (frontend)
+- `servermanagment-backend` (backend)
+
+---
+*Full-stack server management solution*
